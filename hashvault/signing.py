@@ -1,7 +1,3 @@
-"""Ed25519 逐行签名器——把「谁写的」从可伪造的身份升级为可验证的不可否认.
-
-依赖可选包 cryptography；未安装时 HashVault 仍可无签名运行。
-"""
 
 from __future__ import annotations
 
