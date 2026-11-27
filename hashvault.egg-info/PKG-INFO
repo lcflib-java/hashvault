@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: hashvault
-Version: 0.2.0
+Version: 0.2.1
 Summary: 一体化可验证溯源内核：多算法摘要 + 哈希链 + Merkle/MMR + Ed25519 签名 + 外部锚定 + 三层校验
 Author: hashvault contributors
 License: MIT
@@ -22,6 +22,10 @@ Classifier: Topic :: System :: Archiving
 Requires-Python: >=3.8
 Description-Content-Type: text/markdown
 License-File: LICENSE
+Requires-Dist: blake3>=1.0
+Requires-Dist: xxhash>=3.0
+Requires-Dist: argon2-cffi>=23.0
+Requires-Dist: cryptography>=41.0
 Provides-Extra: all
 Requires-Dist: blake3; extra == "all"
 Requires-Dist: argon2-cffi; extra == "all"

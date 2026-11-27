@@ -1,8 +1,3 @@
-"""hashvault 内核：多算法摘要 + 内容寻址 + 哈希链 + Ed25519 签名 + 外部锚定 + 三层校验.
-
-只依赖标准库；签名/密码哈希在无对应可选依赖时优雅降级。
-"""
-
 from __future__ import annotations
 
 import builtins
@@ -20,7 +15,6 @@ GENESIS = "0" * 64          # 链头约定值
 DEFAULT_ALGO = "sha256"
 
 # ---------------------------------------------------------------- 算法注册表
-# hashlib 保证存在、且适合安全用途的算法
 _STDLIB = {
     "sha256": hashlib.sha256,
     "sha384": hashlib.sha384,
@@ -99,9 +93,9 @@ def hash_file(path: str, algo: str = DEFAULT_ALGO, chunk: int = 1 << 16) -> str:
     h = hashlib.new(algo) if algo in hashlib.algorithms_available else None
     if h is None:
         # 非 hashlib 算法退化为整体读入（可选算法一般也够用）
-        with open(path, "rb") as f:
+        with builtins.open(path, "rb") as f:          # ← 改：避免被模块级 open 覆盖
             return digest(f.read(), algo)
-    with open(path, "rb") as f:
+    with builtins.open(path, "rb") as f:              # ← 改：避免被模块级 open 覆盖
         for block in iter(lambda: f.read(chunk), b""):
             h.update(block)
     return h.hexdigest()
@@ -241,7 +235,7 @@ class HashVault:
             h = hmac.new(self.key, h.encode(), hashlib.sha256).hexdigest()
         sig = None
         if self.signer is not None:
-            sig = self.signer.sign(h.encode())
+            sig = self.signer.sign(h)     # ← 改：sign(h.encode()) -> sign(h)，传 hex 字符串
         rec = Record(seq=seq, ts=ts, prev=prev, entry=entry,
                      algo=self.algo, sig=sig, hash=h)
         self._records.append(rec)
@@ -305,10 +299,7 @@ class HashVault:
 
     # ------------------------------------------------------------ 锚定
     def anchor(self, head: str, store: str = "local", **kw) -> dict:
-        """把当前 (count, head) 记录到外部，作为完备性/独立性的对照。
-
-        store="local" 写到 <path>.anchor（演示用；生产中应换成远程/TSA）。
-        """
+        """把当前 (count, head) 记录到外部，作为完备性/独立性的对照。"""
         if head != self.head():
             raise AnchorError("head 与当前链头不一致")
         payload = {"count": len(self._records), "head": head,
