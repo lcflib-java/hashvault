@@ -22,7 +22,7 @@
 pip install hashvault
 ```
 
-Python 3.8+，纯 Python，不用编译。
+Python 3.8到3.12即可，纯 Python，不用编译。
 
 ## 三十秒上手
 
