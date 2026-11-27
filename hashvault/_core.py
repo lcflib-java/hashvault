@@ -1,8 +1,3 @@
-"""hashvault 内核：多算法摘要 + 内容寻址 + 哈希链 + Ed25519 签名 + 外部锚定 + 三层校验.
-
-只依赖标准库；签名/密码哈希在无对应可选依赖时降级。
-"""
-
 from __future__ import annotations
 
 import builtins
@@ -99,9 +94,9 @@ def hash_file(path: str, algo: str = DEFAULT_ALGO, chunk: int = 1 << 16) -> str:
     h = hashlib.new(algo) if algo in hashlib.algorithms_available else None
     if h is None:
         # 非 hashlib 算法退化为整体读入（可选算法一般也够用）
-        with open(path, "rb") as f:
+        with builtins.open(path, "rb") as f:          # ← 改：避免被模块级 open 覆盖
             return digest(f.read(), algo)
-    with open(path, "rb") as f:
+    with builtins.open(path, "rb") as f:              # ← 改：避免被模块级 open 覆盖
         for block in iter(lambda: f.read(chunk), b""):
             h.update(block)
     return h.hexdigest()

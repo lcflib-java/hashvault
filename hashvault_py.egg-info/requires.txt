@@ -1,0 +1,10 @@
+
+[all]
+blake3
+argon2-cffi
+cryptography
+
+[dev]
+pytest
+build
+twine

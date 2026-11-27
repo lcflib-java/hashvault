@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import base64
@@ -21,12 +20,24 @@ class Ed25519Signer:
         )
 
     def public_key_b64(self) -> str:
+        """返回原始公钥的 base64 编码，可对外分发用于验签。"""
         return base64.b64encode(self._pb).decode()
 
-    def sign(self, msg: bytes) -> str:
-        return base64.b64encode(self._priv.sign(msg)).decode()
+    def sign(self, msg_hash_hex: str) -> str:
+        """对消息哈希的 hex 字符串签名，返回 base64 签名.
+
+        注意：入参是 hex 字符串（如 digest(b"...") 的返回值），
+        与 verify 保持一致——签的是 msg_hash_hex.encode()。
+        """
+        return base64.b64encode(
+            self._priv.sign(msg_hash_hex.encode())
+        ).decode()
 
     def verify(self, msg_hash_hex: str, sig_b64: str) -> bool:
+        """验证 msg_hash_hex 的签名 sig_b64 是否由本密钥对签名.
+
+        与 sign 对齐：验的同样是 msg_hash_hex.encode()。
+        """
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
         from cryptography.exceptions import InvalidSignature
         try:
