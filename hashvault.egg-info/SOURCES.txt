@@ -11,4 +11,3 @@ hashvault.egg-info/SOURCES.txt
 hashvault.egg-info/dependency_links.txt
 hashvault.egg-info/requires.txt
 hashvault.egg-info/top_level.txt
-tests/test_hashvault.py

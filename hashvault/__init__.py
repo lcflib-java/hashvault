@@ -1,42 +1,30 @@
 from .signing import *
+from ._errors import AnchorError, IntegrityError, UnsupportedAlgorithm
 from ._core import (
+    GENESIS,
+    DEFAULT_ALGO,
     HashVault,
-    open,
+    Signer,
+    ReasonCode,
+    VerifyIssue,
+    VerifyResult,
+    Record,
     digest,
     hash_file,
     hash_stream,
     cid,
-    verify_password,
     hash_password,
-    DEFAULT_ALGO,
-    GENESIS,
+    verify_password,
     supported_algorithms,
     suggest_algo,
+    open,
 )
-from ._errors import (
-    HashVaultError,
-    IntegrityError,
-    AnchorError,
-    UnsupportedAlgorithm,
-)
-from ._version import __version__
 
 __all__ = [
-    "HashVault",
-    "open",
-    "digest",
-    "hash_file",
-    "hash_stream",
-    "cid",
-    "hash_password",
-    "verify_password",
-    "DEFAULT_ALGO",
-    "GENESIS",
-    "supported_algorithms",
-    "suggest_algo",
-    "HashVaultError",
-    "IntegrityError",
-    "AnchorError",
-    "UnsupportedAlgorithm",
-    "__version__",
+    "AnchorError", "IntegrityError", "UnsupportedAlgorithm",
+    "GENESIS", "DEFAULT_ALGO",
+    "HashVault", "Signer", "ReasonCode", "VerifyIssue", "VerifyResult", "Record",
+    "digest", "hash_file", "hash_stream", "cid",
+    "hash_password", "verify_password",
+    "supported_algorithms", "suggest_algo", "open",
 ]
